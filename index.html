@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Week! Sem 2 Timetable</title>
+<meta name="claude:search" content="A loud, colorful neo-brutalist weekly class timetable for a first-year engineering student (Sem 2, Division E, Batch 1). On phones, tap a day tab; on computers, all five days line up on one time grid with a shared lunch break row. Tap any class for a small detail card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff4d6;--dot:#ffe3a3;--ink:#111;--pill:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1530;--dot:#2c2447;--ink:#f8f0ff;--pill:#2a2244}}
+:root[data-theme="dark"]{--bg:#1b1530;--dot:#2c2447;--ink:#f8f0ff;--pill:#2a2244}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;background-color:var(--bg);background-image:radial-gradient(var(--dot) 2.2px,transparent 2.6px);background-size:26px 26px;padding:18px 14px 110px;max-width:680px;margin-inline:auto;overflow-x:hidden}
+.top{position:relative;margin-bottom:22px}
+.title{display:inline-block;background:#ff4d8d;color:#fff;font-weight:900;font-size:34px;letter-spacing:1px;padding:6px 18px;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-3deg)}
+.chip{display:inline-block;margin:14px 0 0 8px;background:#ffe14d;color:#111;font-weight:800;font-size:12px;padding:6px 12px;border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);transform:rotate(2deg)}
+.star{position:absolute;right:112px;top:-6px;font-size:44px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:sticky;top:env(safe-area-inset-top,0px);padding:8px 2px 12px;z-index:10;background:linear-gradient(var(--bg) 75%,transparent)}
+.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;font-weight:900;font-size:12px;color:#111;border:3px solid var(--ink);border-radius:12px;padding:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.tab:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tab.on{transform:translate(2px,2px) rotate(-2deg);box-shadow:2px 2px 0 var(--ink);outline:3px dashed var(--ink);outline-offset:2px}
+.tab.wk{display:none}
+.tab.td::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#111;margin-left:4px;vertical-align:middle}
+.dayc{display:none}.dayc.on{display:block}
+.ax,.lunch{display:none}
+.day{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 2px 16px;font-weight:900;font-size:20px;color:#111;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:4px 4px 0 var(--ink)}
+.day span{font-size:11px;background:#111;color:#fff;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.day em{font-style:normal;font-size:10px;background:#fff;border:2px solid #111;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.card{display:flex;gap:12px;align-items:center;color:#111;border:3px solid var(--ink);border-radius:18px;padding:14px;margin-bottom:16px;box-shadow:6px 6px 0 var(--ink);animation:pop .35s both;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dayc .card:nth-of-type(odd){transform:rotate(-.7deg)}.dayc .card:nth-of-type(even){transform:rotate(.6deg)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(14px)}}
+.time{min-width:70px;text-align:center;background:#111;color:#fff;border-radius:12px;padding:8px 4px;font-weight:900;font-size:14px;line-height:1.25}
+.time small{display:block;font-size:10px;font-weight:700;opacity:.8}
+.t{font-weight:900;font-size:16px;line-height:1.2}
+.pill{display:inline-block;background:#111;color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;padding:3px 9px;border-radius:99px;margin:5px 0 4px}
+.m{font-size:12.5px;font-weight:700}
+.free,.lunch{text-align:center;font-weight:900;font-size:12.5px;background:var(--pill);color:var(--ink);border:3px dashed var(--ink);border-radius:14px;padding:6px}
+.free{margin:-4px 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.legend b{font-size:11px;color:#111;border:2.5px solid var(--ink);border-radius:99px;padding:4px 10px;box-shadow:3px 3px 0 var(--ink)}
+.note{margin-top:28px;font-size:12.5px;font-weight:700;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--pill);box-shadow:4px 4px 0 var(--ink);line-height:1.5}
+.ov{position:fixed;inset:0;background:rgba(17,17,17,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.ov.on{display:flex}
+.ban{position:relative;width:100%;max-width:520px;color:#111;border:3px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 0 var(--ink);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+.ban h2{margin:12px 0 14px;font-size:24px;line-height:1.15;font-weight:900;padding-right:36px}
+.ban .row{font-size:15px;margin:9px 0;font-weight:600}.ban .row b{font-weight:900}
+.ban .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:3px solid #111;background:#fff;color:#111;font-weight:900;font-size:16px;cursor:pointer;box-shadow:3px 3px 0 #111}
+.ban .pill{margin:0 6px 0 0}
+.madeby{display:table;margin:64px auto 0;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.8px;padding:5px 14px;border-radius:99px;transform:rotate(-1.5deg)}
+.mode{position:absolute;right:2px;top:0;z-index:2;font:inherit;font-weight:900;font-size:13px;background:var(--pill);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.mode:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.mode:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:1179px){.star{right:26px;top:58px;font-size:38px}.time{min-width:86px;white-space:nowrap}}
+@media (hover:hover){.card:hover{transform:rotate(0) translate(-3px,-3px)!important;box-shadow:9px 9px 0 var(--ink)}}
+@media (min-width:1180px){
+ body{max-width:1360px;padding:30px 40px 110px}
+ .dayc.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px;align-items:stretch}
+ .dayc.on .day{grid-column:1/-1;margin:0;font-size:24px;padding:12px 18px}
+ .dayc.on .free{grid-column:1/-1;margin:0;font-size:14px}
+ .dayc.on .card{margin:0;padding:20px;gap:16px}
+ .dayc.on .time{font-size:16px;min-width:92px;padding:12px 8px}
+ .dayc.on .t{font-size:19px}
+ .dayc.on .m{font-size:14px}
+ .dayc.on .pill{font-size:11px}
+ .title{font-size:48px;padding:8px 24px}.chip{font-size:14px;margin-left:16px}.star{font-size:64px;right:132px}
+ .tabs{grid-template-columns:repeat(8,1fr)}
+ .tab.wk{display:block}
+ .ov{align-items:center;padding:20px}
+ .ban{border:3px solid var(--ink);border-radius:24px;box-shadow:9px 9px 0 var(--ink);animation:pop .25s both}
+ .wv .legend{margin-top:64px}
+ .wv .week{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(8,108px) repeat(2,34px) repeat(4,108px);gap:14px 14px}
+ .wv .dayc,.wv .dayc.on{display:contents}
+ .wv .day{grid-column:var(--c);grid-row:1;margin:0;font-size:15px;flex-wrap:wrap}
+ .wv .ax{display:flex;grid-column:1;grid-row:var(--r)/span 2;align-self:start;justify-content:center;background:var(--ink);color:var(--bg);font-weight:900;font-size:12px;border-radius:10px;padding:7px 0}
+ .wv .lunch{display:flex;grid-column:2/7;grid-row:10/span 2;align-items:center;justify-content:center;font-size:15px;letter-spacing:.5px}
+ .wv .week .card{grid-column:var(--c);grid-row:var(--r)/span var(--s);margin:0;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:10px;transform:none}
+ .wv .week .dayc .card:nth-of-type(n){transform:none}
+ .wv .free{grid-column:var(--c);grid-row:var(--r);margin:0;align-self:center}
+ .wv .free.fl{display:none}
+ .wv .time{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 6px;padding:5px 8px;font-size:12.5px}
+ .wv .time small{display:inline;font-size:11px}
+ .wv .t{font-size:13.5px}
+ .wv .m{font-size:11.5px}
+}
+@media (min-width:1500px){body{max-width:1560px}.wv .t{font-size:15px}.wv .m{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.star,.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="title">MY WEEK!</div><div class="chip">SEM 2 · DIV E · BATCH 1</div><div class="star">⭐</div><button class="mode" id="mode" type="button" aria-label="Switch light or dark mode"></button></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="week" id="out"></div>
+<div class="legend" id="legend"></div>
+<div class="madeby">Made by Jitendra</div>
+<div class="ov" id="ov" aria-hidden="true"><div class="ban" id="ban" role="dialog" aria-modal="true"></div></div>
+<script>
+window.onerror=function(m){var b=document.createElement("div");b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#ffe3e3;color:#900;border:2px solid #900;border-radius:10px;padding:8px;font:12px system-ui";b.textContent="Page error: "+m;document.body.appendChild(b)};
+var S={
+am:["#ff7eb6","Applied Mathematics - II"],asc:["#5cc8ff","Applied Science - II"],asl:["#a6ee5a","Applied Science Laboratory - II"],
+oop:["#ffe14d","Object Oriented Programming Methodology"],ms:["#b59cff","Maker Space Laboratory - II"],
+dld:["#3fe0b0","Digital Logic Design"],dll:["#ff8c42","Digital Logic Design Laboratory"],pcs:["#ffb36b","Presentation and Communication Skills"],hpp:["#ff9f9f","Hindi Prose and Poetry"]};
+var DC={Monday:"#ff4d8d",Tuesday:"#5cc8ff",Wednesday:"#3fe0b0",Thursday:"#ffb36b",Friday:"#b59cff",Saturday:"#ff6b6b",Sunday:"#ffd43b"};
+var D={
+Monday:[["10:00","11:00","asc","Theory","A104","Nilesh Deokar"],["11:00","12:00","am","Theory","A103","Pinky Prajapati"],["12:00","13:00","dld","Theory","A104","Darshana Jethva"],["14:00","16:00","asl","Practical","A009A Ground Floor","Dipanwita Das"]],
+Tuesday:[["10:00","11:00","am","Theory","A103","Pinky Prajapati"],["11:00","12:00","pcs","Theory","A103","To be announced"],["12:00","13:00","oop","Theory","A103","Rina Bora"],["14:00","16:00","oop","Practical","B110B First Floor","Sangita Bansode"]],
+Wednesday:[["09:00","11:00","dll","Practical","A010 Ground Floor","Muslim Rangwala"],["11:00","12:00","dld","Theory","A104","Darshana Jethva"],["12:00","13:00","asc","Theory","A104","Nilesh Deokar"]],
+Thursday:[["11:00","12:00","oop","Theory","A103","Rina Bora"],["12:00","13:00","asc","Theory","A104","Nilesh Deokar"],["14:00","16:00","ms","Practical","B518 Fifth Floor","Dilip Naik"]],
+Friday:[["10:00","11:00","dld","Theory","A104","Darshana Jethva"],["11:00","12:00","am","Theory","A103","Pinky Prajapati"],["12:00","13:00","ms","Tutorial","A102","Rajanarasimha Sangam"],["14:00","15:00","pcs","Tutorial","A102","Suwarna Suraywanshi"],["15:00","16:00","am","Tutorial","A102","Pinky Prajapati"]],
+Saturday:[["11:30","13:30","hpp","Basket Course · Live Online","Online (live)","Inderjit Kaur"]],
+Sunday:[["11:30","13:30","hpp","Basket Course · Live Online","Online (live)","Inderjit Kaur"]]};
+function mins(t){var p=t.split(":");return (+p[0]-9)*60+ +p[1]}
+function f(t){var p=t.split(":"),h=+p[0],a=h>=12?"PM":"AM";h=h%12||12;return h+":"+p[1]+" "+a}
+var days=Object.keys(D),tabs=document.getElementById("tabs"),out=document.getElementById("out");
+function todayName(){return days[(new Date().getDay()+6)%7]}
+var today=todayName();
+var html="";
+for(var h=9;h<=15;h++){html+='<div class="ax" style="--r:'+(2+(h-9)*2)+'">'+((h%12)||12)+' '+(h>=12?'PM':'AM')+'</div>'}
+html+='<div class="lunch">☕ BREAK TIME · 1:00 – 2:00 PM</div>';
+days.forEach(function(d,di){
+  html+='<section class="dayc" data-d="'+d+'"><div class="day" style="background:'+DC[d]+';--c:'+(di+2)+'"><div>'+d.toUpperCase()+'<em class="tb"'+(d===today?'':' hidden')+'>TODAY</em>'+'</div><span>'+D[d].length+(D[d].length>1?' CLASSES':' CLASS')+'</span></div>';
+  var prev=null;
+  D[d].forEach(function(c,i){
+    var sr=2+mins(c[0])/30,sp=(mins(c[1])-mins(c[0]))/30;
+    if(prev&&c[0]>prev){html+='<div class="free'+(prev==="13:00"&&c[0]==="14:00"?' fl':'')+'" style="--c:'+(di+2)+';--r:'+(2+mins(prev)/30)+'">☕ BREAK TIME · until '+f(c[0])+'</div>'}
+    prev=c[1];var s=S[c[2]];
+    html+='<div class="card" data-d="'+d+'" data-i="'+i+'" tabindex="0" role="button" style="background:'+s[0]+';--c:'+(di+2)+';--r:'+sr+';--s:'+sp+'"><div class="time">'+f(c[0])+'<small>to '+f(c[1])+'</small></div><div><div class="t">'+s[1]+'</div><span class="pill">'+c[3].toUpperCase()+'</span><div class="m">📍 '+c[4]+''+(c[5]?'<br>👤 '+c[5]:'')+'</div></div></div>';
+  });
+  html+='</section>';
+});
+out.innerHTML=html;
+function show(d){
+  [].forEach.call(tabs.children,function(b){var on=b.dataset.d===d;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+  var wv=(d==="WEEK");document.body.classList.toggle("wv",wv);[].forEach.call(out.querySelectorAll(".dayc"),function(s){var on=s.dataset.d===d;s.classList.toggle("on",on);s.style.display=(wv||on)?"":"none"});sel=d;
+}
+var wb=document.createElement("button");wb.className="tab wk";wb.dataset.d="WEEK";wb.type="button";wb.setAttribute("onclick","show('WEEK')");wb.style.background="#ffe14d";wb.textContent="WEEK";tabs.appendChild(wb);
+days.forEach(function(d){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.d=d;b.style.background=DC[d];b.textContent=d.slice(0,3).toUpperCase();b.type="button";b.setAttribute("onclick","show('"+d+"')");tabs.appendChild(b)});
+var lg=document.getElementById("legend");
+Object.keys(S).forEach(function(k){var s=document.createElement("b");s.style.background=S[k][0];s.textContent=S[k][1];lg.appendChild(s)});
+var ov=document.getElementById("ov"),ban=document.getElementById("ban"),last=null;
+function openB(d,i){var c=D[d][i],s=S[c[2]],h=parseInt(c[1])-parseInt(c[0]);
+  ban.style.background=s[0];
+  ban.innerHTML='<button class="x" id="x" aria-label="Close">✕</button><span class="pill">'+c[3].toUpperCase()+'</span><span class="pill" style="background:'+DC[d]+';color:#111;border:2px solid #111">'+d.toUpperCase()+'</span><h2>'+s[1]+'</h2><div class="row">🕒 <b>'+f(c[0])+' – '+f(c[1])+'</b> ('+h+(h>1?' hours':' hour')+')</div><div class="row">📍 <b>'+c[4]+'</b></div>'+(c[5]?'<div class="row">👤 <b>'+c[5]+'</b></div>':'')+'<div class="row">📅 <b>Every '+d+'</b></div>';
+  last=document.activeElement;ov.classList.add("on");ov.setAttribute("aria-hidden","false");
+  var x=document.getElementById("x");x.onclick=closeB;x.focus();}
+function closeB(){ov.classList.remove("on");ov.setAttribute("aria-hidden","true");if(last)last.focus();}
+ov.onclick=function(e){if(e.target===ov)closeB()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeB()});
+out.addEventListener("click",function(e){var c=e.target.closest(".card");if(c)openB(c.dataset.d,+c.dataset.i)});
+out.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openB(e.target.dataset.d,+e.target.dataset.i)}});
+var root=document.documentElement,mb=document.getElementById("mode");
+function isDark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function paint(){mb.textContent=isDark()?"☀️ Light":"🌙 Dark"}
+try{var sv=localStorage.getItem("tt-theme");if(sv)root.dataset.theme=sv}catch(e){}
+mb.onclick=function(){var n=isDark()?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("tt-theme",n)}catch(e){}paint()};
+paint();
+function markToday(){[].forEach.call(document.querySelectorAll(".tb"),function(e){e.hidden=e.closest(".dayc").dataset.d!==today});[].forEach.call(tabs.children,function(b){b.classList.toggle("td",b.dataset.d===today)})}
+function checkDay(){var n=todayName();if(n!==today){today=n;markToday();show(today)}}
+tabs.addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)show(b.dataset.d)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkDay()});
+window.addEventListener("focus",checkDay);window.addEventListener("pageshow",checkDay);setInterval(checkDay,60000);
+var sel;window.addEventListener("resize",function(){if(sel==="WEEK"&&window.innerWidth<1180)show(today);else if(sel)show(sel)});
+markToday();
+show(today);
+</script>
+</body>
+</html>
